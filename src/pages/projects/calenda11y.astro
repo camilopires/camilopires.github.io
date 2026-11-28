@@ -1,0 +1,241 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Calenda11yMark from '../../components/Calenda11yMark.astro';
+import { Image } from 'astro:assets';
+import eventsList from '../../assets/calenda11y/events-list.png';
+import eventPage from '../../assets/calenda11y/event-page.png';
+import monthView from '../../assets/calenda11y/month-view.png';
+import displaySettings from '../../assets/calenda11y/display-settings.png';
+
+const screenshots = [
+  {
+    src: eventsList,
+    alt: 'The calenda11y events list. Each event shows its date, title, time, place, organiser, a short summary, and tags for format, price and access provisions such as live captions and step-free venue.',
+    caption: 'The events list, with tags for format, price and access provisions.',
+  },
+  {
+    src: eventPage,
+    alt: 'An event page for Lisbon Inclusive Design Meetup, showing its date, place, type, format, price and organiser, and its access provisions: live captions, a step-free venue and a quiet room.',
+    caption: 'An event page, with its details and access provisions.',
+  },
+  {
+    src: monthView,
+    alt: 'The month view for December 2026, a calendar grid with event names as links on each day.',
+    caption: 'The month view: the same events, shown on a calendar.',
+  },
+  {
+    src: displaySettings,
+    alt: 'The display settings page, with choices for colours (including two high contrast themes), text size up to 200% and wider spacing.',
+    caption: 'Display settings for colours, text size and spacing.',
+  },
+];
+
+const linkPrimary =
+  'inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors shadow-lg focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+const linkSecondary =
+  'inline-flex items-center px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg border-2 border-blue-600 hover:bg-blue-50 transition-colors focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+---
+
+<Layout
+  title="calenda11y Project - Camilo Pires"
+  description="calenda11y is an accessibility events calendar for the world: conferences, meetups and workshops, checked by a person before they appear. Built for WCAG 2.2 AAA."
+  image="/images/calenda11y-og.png"
+  tags={['Accessibility', 'WCAG 2.2', 'Astro', 'Supabase', 'Events calendar']}
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 bg-linear-to-br from-red-50 to-blue-50" aria-labelledby="project-hero-heading">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center">
+          <div class="flex items-center justify-center mb-6">
+            <Calenda11yMark class="w-16 h-16 rounded-xl mr-4 shadow-lg" />
+            <h1 id="project-hero-heading" class="text-4xl sm:text-5xl font-bold text-gray-900">
+              calenda11y
+            </h1>
+          </div>
+          <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+            Accessibility events around the world, in one place. Conferences, meetups and workshops about digital accessibility, each one checked by a person before it appears.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4 mb-8">
+            <a href="https://calenda11y.org" class={linkPrimary}>Visit calenda11y.org</a>
+            <a href="https://github.com/camilopires/calenda11y" class={linkSecondary}>View the code on GitHub</a>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-teal-100 text-teal-800 border border-teal-200">Built for WCAG 2.2 AAA</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200">Open source</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200">Free, no adverts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">The Challenge & Solution</h2>
+        <p class="text-lg text-gray-600 mb-6">
+          Accessibility events are spread across Meetup, Luma, Eventbrite, mailing lists and social media. If you want to find a talk, a workshop or a conference near you, you have to know where to look. And many of the sites that list events are hard to use with a screen reader, a keyboard or large text.
+        </p>
+        <p class="text-lg text-gray-600 mb-6">
+          <strong>calenda11y</strong> brings these events together in one calendar. Anyone can add an event, and calenda11y also imports them from the public calendars of groups that run them. A person checks every event before it's published, so the list stays useful and free of spam.
+        </p>
+        <p class="text-lg text-gray-600">
+          It's designed to meet the highest level of the Web Content Accessibility Guidelines, so the people the events are for can use it too.
+        </p>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50" aria-labelledby="screenshots-heading">
+      <div class="max-w-6xl mx-auto">
+        <h2 id="screenshots-heading" class="text-3xl font-bold text-gray-900 text-center mb-4">Screenshots</h2>
+        <p class="text-gray-600 text-center mb-12">These screenshots show sample events, not real ones.</p>
+        <div class="grid md:grid-cols-2 gap-8 items-start">
+          {screenshots.map((shot, i) => (
+            <figure class="bg-white rounded-lg shadow-md overflow-hidden">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                widths={[560, 1160]}
+                sizes="(min-width: 1216px) 560px, (min-width: 1024px) calc((100vw - 96px) / 2), (min-width: 768px) calc((100vw - 80px) / 2), calc(100vw - 32px)"
+                class="w-full h-auto border-b border-gray-200"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                quality={90}
+                format="webp"
+              />
+              <figcaption class="p-4 text-sm text-gray-600">{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Key Features</h2>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">🔎</div>
+            <h3 class="text-xl font-semibold mb-3">Filters that work without JavaScript</h3>
+            <p class="text-gray-600">Filter by country, format, type, topic, dates, price and access provisions such as live captions or a quiet room. Every search has its own address you can share.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">📅</div>
+            <h3 class="text-xl font-semibold mb-3">Your calendar, your way</h3>
+            <p class="text-gray-600">Add any event to Apple Calendar, Google or Outlook, or subscribe to a feed for a country or any set of filters, so new events appear on their own. There's an RSS feed too.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">✉️</div>
+            <h3 class="text-xl font-semibold mb-3">Email digests and alerts</h3>
+            <p class="text-gray-600">Get a weekly or monthly email of events, or an alert when events are added or changed. One click to unsubscribe.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">🎤</div>
+            <h3 class="text-xl font-semibold mb-3">Calls for speakers</h3>
+            <p class="text-gray-600">Find events that are looking for speakers, and subscribe to a calendar of their deadlines.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">📍</div>
+            <h3 class="text-xl font-semibold mb-3">Events near you</h3>
+            <p class="text-gray-600">Search within a distance of a town or postcode, in miles in the UK and US and kilometres elsewhere.</p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-6 shadow-md text-center">
+            <div class="text-4xl mb-4" aria-hidden="true">✅</div>
+            <h3 class="text-xl font-semibold mb-3">Checked by a person</h3>
+            <p class="text-gray-600">Events come from a public form and from iCalendar, RSS, Luma, Eventbrite and Meetup imports. Nothing is published until a person has checked it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50" aria-labelledby="accessibility-heading">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="accessibility-heading" class="text-3xl font-bold text-gray-900 mb-6">Built for WCAG 2.2 AAA</h2>
+        <p class="text-lg text-gray-600 mb-6">
+          calenda11y is designed to meet WCAG 2.2 at level AAA, the highest level. That means you can:
+        </p>
+        <ul class="space-y-2 text-lg text-gray-600 mb-6">
+          <li class="flex items-start">
+            <span class="text-blue-600 mr-2" aria-hidden="true">✓</span>
+            <span>use it with a keyboard, screen reader, voice control or switch access</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-blue-600 mr-2" aria-hidden="true">✓</span>
+            <span>zoom up to 400% without the page breaking or scrolling sideways</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-blue-600 mr-2" aria-hidden="true">✓</span>
+            <span>change the colours, text size and spacing</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-blue-600 mr-2" aria-hidden="true">✓</span>
+            <span>use every feature without JavaScript</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-blue-600 mr-2" aria-hidden="true">✓</span>
+            <span>take as long as you need, because nothing has a time limit</span>
+          </li>
+        </ul>
+        <p class="text-lg text-gray-600 mb-6">
+          Every change is checked automatically before it goes live, for colour contrast in every colour theme, focus visibility, keyboard use, reflow and zoom, text spacing, valid code, reading level and the axe accessibility rules. It's also tested by hand with VoiceOver, NVDA and voice control.
+        </p>
+        <p class="text-lg text-gray-600 mb-6">
+          Automated checks can't find everything. The first full test with disabled people hasn't happened yet, so calenda11y doesn't yet claim to fully meet level AAA.
+        </p>
+        <a href="https://calenda11y.org/accessibility" class="text-blue-600 hover:text-blue-800 font-semibold underline focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-sm">
+          Read the calenda11y accessibility statement
+        </a>
+      </div>
+    </section>
+
+    <!-- Technologies Used -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Technologies Used</h2>
+        <ul class="flex flex-wrap justify-center gap-4">
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-orange-100 text-orange-800 border border-orange-200 shadow-xs">Astro 7</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-100 text-blue-800 border border-blue-200 shadow-xs">TypeScript</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-green-100 text-green-800 border border-green-200 shadow-xs">Supabase</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-purple-100 text-purple-800 border border-purple-200 shadow-xs">Stripe</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-pink-100 text-pink-800 border border-pink-200 shadow-xs">Resend</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-800 border border-gray-200 shadow-xs">Vercel</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800 border border-yellow-200 shadow-xs">Cloudflare Turnstile</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-teal-100 text-teal-800 border border-teal-200 shadow-xs">Playwright and axe</li>
+          <li class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-indigo-100 text-indigo-800 border border-indigo-200 shadow-xs">Vitest</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-blue-600 text-white text-center">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold mb-4">Find your next accessibility event</h2>
+        <p class="text-xl text-white mb-8">
+          Browse events on calenda11y, or add one you're running or know about.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="https://calenda11y.org" class="inline-flex items-center px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors shadow-lg focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600">
+            Visit calenda11y.org
+          </a>
+          <a href="https://calenda11y.org/submit" class="inline-flex items-center px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-blue-600 transition-colors focus:outline-hidden focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-blue-600">
+            Add an event
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Back to Projects -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <div class="max-w-4xl mx-auto text-center">
+        <a href="/projects/" class="inline-flex items-center text-blue-600 hover:text-blue-700 font-semibold focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-sm">
+          <span aria-hidden="true">←</span> Back to All Projects
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>

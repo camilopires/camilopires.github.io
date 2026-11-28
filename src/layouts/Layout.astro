@@ -20,10 +20,12 @@ import { MAINTENANCE_CONFIG } from '../config/maintenance';
 // This ensures any URL (including 404s) shows maintenance content
 const showMaintenance = MAINTENANCE_CONFIG.enabled;
 
+const AUTHOR_IMAGE = "/images/CP Headshot.jpg";
+
 const { 
   title, 
   description = "Camilo Pires - Product Manager & App Developer passionate about creating impactful digital experiences",
-  image = "/images/CP Headshot.jpg",
+  image = AUTHOR_IMAGE,
   type = "website",
   publishedTime,
   modifiedTime,
@@ -74,7 +76,8 @@ const structuredData = {
     "sameAs": [
       "https://www.linkedin.com/in/camilo-pires"
     ],
-    "image": new URL(image, Astro.site).href
+    // Always the headshot: the page's own image (e.g. a project screenshot) isn't a photo of the author
+    "image": new URL(AUTHOR_IMAGE, Astro.site).href
   },
   "publisher": {
     "@type": "Organization",
